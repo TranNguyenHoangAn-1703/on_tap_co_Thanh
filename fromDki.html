@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng ký thành viên</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            padding: 40px 20px;
+            margin: 0;
+        }
+
+        .form-container {
+            max-width: 520px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px 35px;
+            border-radius: 10px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus {
+            border-color: #007bff;
+        }
+
+        textarea {
+            height: 110px;
+            resize: vertical;
+        }
+
+        /* File input */
+        .file-input-wrapper {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .file-input-wrapper input[type="file"] {
+            display: none;
+        }
+
+        .file-btn {
+            background: #e9ecef;
+            padding: 10px 16px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+
+        .file-name {
+            padding: 10px 12px;
+            color: #666;
+            font-size: 14px;
+            flex: 1;
+        }
+
+        /* Radio */
+        .radio-group {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+            margin-top: 4px;
+        }
+
+        .radio-group label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: normal;
+            cursor: pointer;
+            margin: 0;
+        }
+
+        input[type="radio"] {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .btn {
+            padding: 10px 22px;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: opacity 0.2s;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .btn-primary {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .btn-danger {
+            background-color: #dc3545;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <form id="member-form" action="#" method="post" enctype="multipart/form-data">
+
+        <!-- 1. Họ tên -->
+        <div class="form-group">
+            <label for="hoten">Họ tên:</label>
+            <input type="text" id="hoten" name="hoten" placeholder="Nhập họ và tên" required>
+        </div>
+
+        <!-- 2. Giới tính -->
+        <div class="form-group">
+            <label>Giới tính:</label>
+            <div class="radio-group">
+                <label>
+                    <input type="radio" name="gioitinh" value="Nam" checked> Nam
+                </label>
+                <label>
+                    <input type="radio" name="gioitinh" value="Nữ"> Nữ
+                </label>
+            </div>
+        </div>
+
+        <!-- 3. Tỉnh/Thành phố -->
+        <div class="form-group">
+            <label for="tinh">Tỉnh/Thành phố:</label>
+            <input type="text" id="tinh" name="tinh" placeholder="Nhập tỉnh/thành phố" list="danhsach-tinh" required>
+            <datalist id="danhsach-tinh">
+                <option value="Hà Nội">
+                <option value="TP. Hồ Chí Minh">
+                <option value="Đà Nẵng">
+                <option value="Cần Thơ">
+                <option value="Hải Phòng">
+                <option value="Cà Mau">
+                <option value="An Giang">
+                <option value="Bạc Liêu">
+                <option value="Kiên Giang">
+                <option value="Đồng Tháp">
+            </datalist>
+        </div>
+
+        <!-- 4. Hình ảnh chân dung -->
+        <div class="form-group">
+            <label>Hình ảnh chân dung:</label>
+            <div class="file-input-wrapper">
+                <button type="button" class="file-btn" onclick="document.getElementById('hinhanh').click()">
+                    Chọn tệp
+                </button>
+                <span class="file-name" id="file-name">Không có tệp nào được chọn</span>
+                <input type="file" id="hinhanh" name="hinhanh" accept="image/*" 
+                       onchange="document.getElementById('file-name').textContent = this.files[0] ? this.files[0].name : 'Không có tệp nào được chọn'">
+            </div>
+        </div>
+
+        <!-- 5. Giới thiệu bản thân -->
+        <div class="form-group">
+            <label for="gioithieu">Giới thiệu bản thân:</label>
+            <textarea id="gioithieu" name="gioithieu" placeholder="Viết vài dòng giới thiệu về bản thân..."></textarea>
+        </div>
+
+        <!-- Nút -->
+        <div class="btn-group">
+            <button type="submit" class="btn btn-primary">OK</button>
+            <button type="button" id="cancel-button" class="btn btn-danger">Hủy</button>
+        </div>
+
+    </form>
+</div>
+
+<script>
+    const memberForm = document.getElementById('member-form');
+    const cancelButton = document.getElementById('cancel-button');
+    const imageInput = document.getElementById('hinhanh');
+
+    cancelButton.addEventListener('click', () => {
+        window.location.href = 'index.html';
+    });
+
+    memberForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+
+        if (!memberForm.checkValidity()) {
+            memberForm.reportValidity();
+            return;
+        }
+
+        const saveMember = (imageData) => {
+            const members = JSON.parse(localStorage.getItem('members') || '[]');
+            const selectedGender = document.querySelector('input[name="gioitinh"]:checked');
+
+            members.push({
+                hoten: document.getElementById('hoten').value.trim(),
+                gioitinh: selectedGender ? selectedGender.value : '',
+                tinh: document.getElementById('tinh').value.trim(),
+                hinhanh: imageData,
+                gioithieu: document.getElementById('gioithieu').value.trim()
+            });
+
+            localStorage.setItem('members', JSON.stringify(members));
+            sessionStorage.setItem('registrationSuccess', 'true');
+            window.location.href = 'DSach.html';
+        };
+
+        const imageFile = imageInput.files[0];
+        if (!imageFile) {
+            saveMember('');
+            return;
+        }
+
+        const reader = new FileReader();
+        reader.addEventListener('load', () => saveMember(reader.result));
+        reader.readAsDataURL(imageFile);
+    });
+</script>
+
+</body>
+</html>

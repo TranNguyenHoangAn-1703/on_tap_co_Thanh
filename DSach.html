@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Thành viên</title>
+	<style>
+		table {
+			border-collapse: collapse;
+			width: 100%;
+		}
+
+		th, td {
+			border: 1px solid #000;
+			padding: 8px;
+			text-align: left;
+		}
+
+	</style>
+</head>
+<body>
+	<h1>Thành viên</h1>
+	<button type="button" onclick="window.location.href = 'index.html';">Trang chủ</button>
+
+	<table>
+		<thead>
+			<tr>
+				<th>STT</th>
+				<th>Họ tên</th>
+				<th>Giới tính</th>
+				<th>Tỉnh/Thành phố</th>
+				<th>Giới thiệu</th>
+			</tr>
+		</thead>
+		<tbody id="member-list"></tbody>
+	</table>
+
+	<script>
+		const members = JSON.parse(localStorage.getItem('members') || '[]');
+		const memberList = document.getElementById('member-list');
+
+		members.forEach((member, index) => {
+			const row = document.createElement('tr');
+
+			[index + 1, member.hoten, member.gioitinh, member.tinh].forEach((value) => {
+				const cell = document.createElement('td');
+				cell.textContent = value;
+				row.appendChild(cell);
+			});
+
+			const introductionCell = document.createElement('td');
+			introductionCell.textContent = member.gioithieu || '';
+			row.appendChild(introductionCell);
+
+			memberList.appendChild(row);
+		});
+
+		if (sessionStorage.getItem('registrationSuccess') === 'true') {
+			sessionStorage.removeItem('registrationSuccess');
+			alert('Đăng ký thành công');
+			window.location.href = 'index.html';
+		}
+	</script>
+</body>
+</html>
