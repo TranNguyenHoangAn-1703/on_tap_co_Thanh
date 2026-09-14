@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <h1 class="p-5 bg-primary text-white text-center">XEM THÀNH VIÊN</h1>  
+    <div class="container mt-3">       
+    <table class="table table-bordered ">
+        <tr>
+            <th>Họ và tên</th>
+            <th>Mã số sinh viên</th>
+            <th>Ngày tháng năm sinh</th>
+            <th>Mã lớp</th>
+        </tr>
+        <tr>
+            <td>Trần Nguyễn Hoàng Ân</td>
+            <td>110123069</td>
+            <td>2005-06-07</td>
+            <td>DA23TTB</td>
+        </tr>
+        <tr>
+            <td>Có mình ên Hoàng Ân à</td>
+            <td>110123000</td>
+             <td>2005-00-00</td>
+            <td>DA23TTB</td>
+        </tr>
+        <tr>
+            <td>Có mình nó à</td>
+            <td>110123000</td>
+            <td>2005-09-10</td>
+            <td>DA23TTB</td>
+        </tr>
+        <tr>
+            <td>Có ai nữa đâu</td>
+            <td>110123000</td>
+            <td>2005-06-01</td>
+            <td>DA23TTB</td>
+        </tr>
+        <tr>
+            <td>Hong có ai nữa hết trơn ă</td>
+            <td>110123000</td>
+            <td>2005-03-01</td>
+            <td>DA23TTB</td>
+        </tr>
+        <tbody id="tbDanhSachMoi"></tbody>
+    </table>
+    <a href="index.html" class="btn btn-outline-info">Quay lại</a>
+    
+</div>
+<footer class="mt-auto p-4 bg-dark text-white text-center">
+    <p>HỌC WEB CỦA CÔ THANH<br>
+      
+    </p>
+</footer>
+<script>
+    var danhSach = JSON.parse(localStorage.getItem('danhSachThanhVien') || '[]');
+    var tbody = document.getElementById('tbDanhSachMoi');
+    danhSach.forEach(function (tv) {
+        var tr = document.createElement('tr');
+        tr.innerHTML =
+            '<td>' + tv.hoTen + '</td>' +
+            '<td>' + tv.mssv + '</td>' +
+            '<td>' + (tv.ngaySinh || '') + '</td>' +
+            '<td>' + tv.maLop + '</td>';
+        tbody.appendChild(tr);
+    });
+</script>
+</body>
+</html>
